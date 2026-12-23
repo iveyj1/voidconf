@@ -1,0 +1,78 @@
+topic = "System"
+order = 10
+icon = "\uf108"
+
+[[setting]]
+id = "hostname"
+label = "Host name"
+help = "Name of this machine on the network and in the shell prompt."
+type = "string"
+pattern = "[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+backend = "file"
+file = "/etc/hostname"
+live = "hostname"
+activate = ["reboot"]
+  [[setting.also]]
+  backend = "shell"
+  file = "/etc/rc.conf"
+  key = "HOSTNAME"
+
+[[setting]]
+id = "timezone"
+label = "Time zone"
+help = "Local time zone. Programs already running keep the old zone until restarted."
+type = "enum"
+options = ["UTC"]
+options_cmd = "awk '!/^#/ {print $3}' /usr/share/zoneinfo/zone1970.tab | sort"
+backend = "symlink"
+file = "/etc/localtime"
+prefix = "/usr/share/zoneinfo/"
+  [[setting.also]]
+  backend = "shell"
+  file = "/etc/rc.conf"
+  key = "TIMEZONE"
+
+[[setting]]
+id = "hardwareclock"
+label = "Hardware clock"
+help = "Whether the hardware (RTC) clock holds UTC or local time. Use localtime only when dual-booting Windows."
+type = "enum"
+options = ["UTC", "localtime"]
+default = "UTC"
+backend = "shell"
+file = "/etc/rc.conf"
+key = "HARDWARECLOCK"
+activate = ["reboot"]
+
+[[setting]]
+id = "locale"
+label = "Language (LANG)"
+help = "System locale, for example en_US.UTF-8. It must be enabled in /etc/default/libc-locales."
+type = "string"
+pattern = "[A-Za-z_]+(\\.[A-Za-z0-9-]+)?(@[a-z]+)?"
+backend = "shell"
+file = "/etc/locale.conf"
+key = "LANG"
+activate = ["relogin"]
+
+[[setting]]
+id = "console.keymap"
+label = "Console keymap"
+help = "Keyboard layout on the text console (not X). Applied at once with loadkeys."
+type = "enum"
+options_cmd = "find /usr/share/kbd/keymaps -name '*.map.gz' | sed 's|.*/||; s|\\.map\\.gz$||' | sort -u"
+backend = "shell"
+file = "/etc/rc.conf"
+key = "KEYMAP"
+activate = ["run:. /etc/rc.conf; loadkeys -q -u \"$KEYMAP\""]
+
+[[setting]]
+id = "console.font"
+label = "Console font"
+help = "Font on the text console, from /usr/share/kbd/consolefonts."
+type = "enum"
+options_cmd = "ls /usr/share/kbd/consolefonts | sed -E 's/\\.(psfu|psf|cp|fnt)(\\.gz)?$//' | grep -v README | sort -u"
+backend = "shell"
+file = "/etc/rc.conf"
+key = "FONT"
+activate = ["reboot"]

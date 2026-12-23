@@ -1,0 +1,27 @@
+topic = "Boot"
+order = 20
+icon = "\uf011"
+
+[defaults]
+backend = "shell"
+file = "/etc/default/grub"
+activate = ["run:update-grub"]
+
+[[setting]]
+id = "grub.timeout"
+label = "Boot menu timeout"
+help = "Seconds the GRUB menu waits before booting the default entry. Takes effect at the next boot."
+type = "int"
+min = 0
+max = 600
+default = "5"
+key = "GRUB_TIMEOUT"
+
+[[setting]]
+id = "grub.cmdline"
+label = "Kernel command line"
+help = "Extra kernel parameters for normal boots, space separated."
+type = "string"
+key = "GRUB_CMDLINE_LINUX_DEFAULT"
+live = ""
+activate = ["run:update-grub", "reboot"]

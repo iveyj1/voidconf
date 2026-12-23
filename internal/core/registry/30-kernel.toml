@@ -1,0 +1,53 @@
+topic = "Kernel tuning"
+order = 30
+icon = "\uf2db"
+
+# voidconf owns this drop-in; it is loaded at boot after /usr/lib/sysctl.d.
+[defaults]
+backend = "sysctl"
+file = "/etc/sysctl.d/90-voidconf.conf"
+live = "sysctl -n {key}"
+activate = ["run:sysctl -q -p /etc/sysctl.d/90-voidconf.conf"]
+
+[[setting]]
+id = "sysctl.swappiness"
+label = "Swappiness"
+help = "How readily the kernel swaps memory out (0 = avoid, 100 = balanced, up to 200)."
+type = "int"
+min = 0
+max = 200
+key = "vm.swappiness"
+
+[[setting]]
+id = "sysctl.ip_forward"
+label = "IPv4 forwarding"
+help = "Route packets between interfaces. Docker turns this on by itself while it runs."
+type = "bool"
+values = ["1", "0"]
+key = "net.ipv4.ip_forward"
+
+[[setting]]
+id = "sysctl.sysrq"
+label = "Magic SysRq"
+help = "Bitmask of allowed SysRq key functions (0 = off, 1 = all, 176 = sync, remount, reboot only)."
+type = "int"
+min = 0
+max = 511
+key = "kernel.sysrq"
+
+[[setting]]
+id = "sysctl.dmesg_restrict"
+label = "Restrict dmesg to root"
+help = "Stop ordinary users reading the kernel log."
+type = "bool"
+values = ["1", "0"]
+key = "kernel.dmesg_restrict"
+
+[[setting]]
+id = "sysctl.inotify_watches"
+label = "inotify watch limit"
+help = "Maximum files one user may watch. Raise it if editors or sync tools report running out of watches."
+type = "int"
+min = 8192
+max = 4194304
+key = "fs.inotify.max_user_watches"

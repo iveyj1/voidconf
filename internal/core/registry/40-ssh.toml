@@ -1,0 +1,66 @@
+topic = "SSH server"
+order = 40
+icon = "\uf084"
+
+# Written to a drop-in that sshd_config includes before its own settings, so
+# these win over the main file, which voidconf only reads.
+[defaults]
+backend = "sshd"
+file = "/etc/ssh/sshd_config.d/50-voidconf.conf"
+fallback = "/etc/ssh/sshd_config"
+validate = "sshd -t"
+activate = ["reload:sshd"]
+values = ["yes", "no"]
+
+[[setting]]
+id = "ssh.port"
+label = "Port"
+help = "TCP port sshd listens on. Existing sessions survive, but new ones must use the new port."
+type = "int"
+min = 1
+max = 65535
+default = "22"
+key = "Port"
+
+[[setting]]
+id = "ssh.root_login"
+label = "Root login"
+help = "Whether root may log in over SSH. prohibit-password allows keys only."
+type = "enum"
+options = ["no", "prohibit-password", "forced-commands-only", "yes"]
+default = "prohibit-password"
+key = "PermitRootLogin"
+
+[[setting]]
+id = "ssh.password_auth"
+label = "Password authentication"
+help = "Allow logging in with a password. Turn off only after confirming key login works."
+type = "bool"
+default = "yes"
+key = "PasswordAuthentication"
+
+[[setting]]
+id = "ssh.pubkey_auth"
+label = "Public key authentication"
+help = "Allow logging in with an SSH key."
+type = "bool"
+default = "yes"
+key = "PubkeyAuthentication"
+
+[[setting]]
+id = "ssh.x11_forwarding"
+label = "X11 forwarding"
+help = "Let clients display remote graphical programs locally (ssh -X)."
+type = "bool"
+default = "no"
+key = "X11Forwarding"
+
+[[setting]]
+id = "ssh.keepalive"
+label = "Client keepalive interval"
+help = "Seconds of silence before sshd probes the client; 0 disables probing."
+type = "int"
+min = 0
+max = 3600
+default = "0"
+key = "ClientAliveInterval"

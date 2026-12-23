@@ -1,0 +1,10 @@
+topic = "Services"
+order = 50
+icon = "\uf085"
+
+# One on/off setting per service definition in /etc/sv.
+[[generate]]
+kind = "services"
+dir = "/etc/sv"
+enabled = "/var/service"
+exclude = ["sulogin", "udevd", "agetty-generic", "agetty-serial"]
